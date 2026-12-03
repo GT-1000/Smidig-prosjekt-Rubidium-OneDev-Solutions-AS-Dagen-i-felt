@@ -1,14 +1,69 @@
+import { useState } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Workday from './pages/Workday';
 import JobDetails from './pages/JobDetails';
+import RegisterWork from './pages/RegisterWork';
+import Confirmation from './pages/Confirmation';
+import { loadJobs, saveReport } from './utils/storage';
+import type { WorkResult, WorkReport } from './types/Job';
 import './App.css';
 
 function App() {
+  const [jobs, setJobs] = useState(loadJobs);
+
+  function handleSave(
+    jobId: string,
+    result: WorkResult,
+    notes: string
+  ) {
+    const report: WorkReport = {
+      result,
+      notes,
+      savedAt: new Date().toISOString(),
+    };
+
+    saveReport(jobId, report);
+
+    setJobs((previousJobs) =>
+      previousJobs.map((job) =>
+        job.id === jobId
+          ? {
+              ...job,
+              status:
+                result === 'completed'
+                  ? 'completed'
+                  : 'in-progress',
+              report,
+            }
+          : job
+      )
+    );
+  }
+
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Workday />} />
-        <Route path="/oppdrag/:id" element={<JobDetails />} />
+        <Route
+          path="/"
+          element={<Workday jobs={jobs} />}
+        />
+
+        <Route
+          path="/oppdrag/:id"
+          element={<JobDetails jobs={jobs} />}
+        />
+
+        <Route
+          path="/oppdrag/:id/registrer"
+          element={
+            <RegisterWork jobs={jobs} onSave={handleSave} />
+          }
+        />
+
+        <Route
+          path="/oppdrag/:id/bekreftelse"
+          element={<Confirmation jobs={jobs} />}
+        />
       </Routes>
     </BrowserRouter>
   );

@@ -1,7 +1,11 @@
 import JobCard from '../components/JobCard';
-import { jobs } from '../data/jobs';
+import type { Job } from '../types/Job';
 
-export default function Workday() {
+interface WorkdayProps {
+  jobs: Job[];
+}
+
+export default function Workday({ jobs }: WorkdayProps) {
   const today = new Intl.DateTimeFormat('nb-NO', {
     weekday: 'long',
     day: 'numeric',

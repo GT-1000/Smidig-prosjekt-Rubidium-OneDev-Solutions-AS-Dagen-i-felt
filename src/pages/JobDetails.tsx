@@ -1,7 +1,11 @@
 import { Link, useParams } from 'react-router-dom';
-import { jobs } from '../data/jobs';
+import type { Job } from '../types/Job';
 
-export default function JobDetails() {
+interface JobDetailsProps {
+  jobs: Job[];
+}
+
+export default function JobDetails({ jobs }: JobDetailsProps) {
   const { id } = useParams();
   const job = jobs.find((job) => job.id === id);
 
@@ -45,6 +49,39 @@ export default function JobDetails() {
           <p>{job.startTime}–{job.endTime}</p>
         </div>
       </section>
+
+      {job.report && (
+        <section className="detail-section report-section">
+          <h2>Registrert arbeid</h2>
+
+          <div className="detail-field">
+            <span>Status</span>
+            <p>
+              {job.report.result === 'completed'
+                ? 'Fullført'
+                : 'Delvis fullført'}
+            </p>
+          </div>
+
+          <div className="detail-field">
+            <span>Notater</span>
+            <p>{job.report.notes || 'Ingen notater'}</p>
+          </div>
+        </section>
+      )}
+
+      {job.status !== 'completed' ? (
+        <Link
+          to={`/oppdrag/${job.id}/registrer`}
+          className="primary-button"
+        >
+          Registrer arbeid
+        </Link>
+      ) : (
+        <p className="completed-message">
+          Dette oppdraget er fullført.
+        </p>
+      )}
     </main>
   );
 }

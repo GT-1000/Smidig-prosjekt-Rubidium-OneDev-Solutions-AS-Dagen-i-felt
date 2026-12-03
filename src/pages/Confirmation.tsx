@@ -1,0 +1,79 @@
+import { Link, useParams } from 'react-router-dom';
+import type { Job } from '../types/Job';
+
+interface ConfirmationProps {
+  jobs: Job[];
+}
+
+export default function Confirmation({
+  jobs,
+}: ConfirmationProps) {
+  const { id } = useParams();
+  const job = jobs.find((job) => job.id === id);
+
+  if (!job || !job.report) {
+    return (
+      <main className="detail-page">
+        <h1>Ingen registrering funnet</h1>
+        <Link to="/" className="back-link">
+          Tilbake til arbeidsdagen
+        </Link>
+      </main>
+    );
+  }
+
+  return (
+    <main className="detail-page">
+      <header className="confirmation-header">
+        <div className="success-icon" aria-hidden="true">
+          ✓
+        </div>
+
+        <h1>Arbeid lagret</h1>
+
+        <p>
+          Registreringen er lagret på denne enheten.
+        </p>
+      </header>
+
+      <section className="detail-section">
+        <h2>Oppsummering</h2>
+
+        <div className="detail-field">
+          <span>Oppdrag</span>
+          <p>{job.title}</p>
+        </div>
+
+        <div className="detail-field">
+          <span>Kunde</span>
+          <p>{job.customer}</p>
+        </div>
+
+        <div className="detail-field">
+          <span>Arbeidsstatus</span>
+          <p>
+            {job.report.result === 'completed'
+              ? 'Fullført'
+              : 'Delvis fullført'}
+          </p>
+        </div>
+
+        <div className="detail-field">
+          <span>Notater</span>
+          <p>{job.report.notes || 'Ingen notater'}</p>
+        </div>
+
+        <div className="detail-field">
+          <span>Registrert</span>
+          <p>
+            {new Date(job.report.savedAt).toLocaleString('nb-NO')}
+          </p>
+        </div>
+      </section>
+
+      <Link to="/" className="primary-button">
+        Tilbake til Min arbeidsdag
+      </Link>
+    </main>
+  );
+}
