@@ -121,3 +121,84 @@
   color: #666666;
   font-size: 13px;
 }
+/* Clickable job cards */
+
+.job-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+}
+
+.job-card:hover {
+  box-shadow: 0 3px 12px #00000012;
+}
+
+.job-card:focus-visible,
+.back-link:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 3px;
+}
+
+/* Job details */
+
+.detail-page {
+  min-height: 100dvh;
+  padding: 24px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: #1d4ed8;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.detail-header {
+  margin-bottom: 28px;
+}
+
+.detail-header h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.detail-header p {
+  color: #666666;
+}
+
+.detail-section {
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.detail-section h2 {
+  font-size: 18px;
+  margin-bottom: 24px;
+}
+
+.detail-field {
+  margin-bottom: 20px;
+}
+
+.detail-field:last-child {
+  margin-bottom: 0;
+}
+
+.detail-field span {
+  display: block;
+  font-size: 13px;
+  color: #666666;
+  margin-bottom: 5px;
+}
+
+.detail-field p {
+  font-size: 16px;
+  font-weight: 500;
+}
