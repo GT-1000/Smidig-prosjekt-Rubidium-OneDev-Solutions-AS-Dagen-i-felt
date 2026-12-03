@@ -30,6 +30,9 @@ export default function JobCard({ job }: JobCardProps) {
       <h2>{job.customer}</h2>
       <p className="job-title">{job.title}</p>
       <p className="job-address">{job.address}</p>
+      <p className="job-contact">
+        Kontaktperson: {job.contactPerson}
+      </p>
     </Link>
   );
 }

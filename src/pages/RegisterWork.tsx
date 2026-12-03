@@ -3,13 +3,25 @@ import { Link, useParams, useNavigate } from 'react-router-dom';
 import type { FormEvent } from 'react';
 import type { Job, WorkResult } from '../types/Job';
 
+const QUICK_NOTES = [
+  'Kunde informert',
+  'Utstyr kontrollert',
+  'Videre oppfølging nødvendig',
+];
+
 interface RegisterWorkProps {
   jobs: Job[];
   onSave: (
     jobId: string,
     result: WorkResult,
-    notes: string
+    notes: string,
+    quickNotes: string[]
   ) => void;
+}
+
+interface WorkFormProps {
+  job: Job;
+  onSave: RegisterWorkProps['onSave'];
 }
 
 export default function RegisterWork({
@@ -17,12 +29,7 @@ export default function RegisterWork({
   onSave,
 }: RegisterWorkProps) {
   const { id } = useParams();
-  const navigate = useNavigate();
   const job = jobs.find((job) => job.id === id);
-
-  const [result, setResult] = useState<WorkResult | ''>('');
-  const [notes, setNotes] = useState('');
-  const [error, setError] = useState('');
 
   if (!job) {
     return (
@@ -35,11 +42,43 @@ export default function RegisterWork({
     );
   }
 
+  return (
+    <WorkForm
+      key={job.id}
+      job={job}
+      onSave={onSave}
+    />
+  );
+}
+
+function WorkForm({ job, onSave }: WorkFormProps) {
+  const navigate = useNavigate();
+
+  const [result, setResult] = useState<WorkResult | ''>(
+    job.report?.result ?? ''
+  );
+
+  const [notes, setNotes] = useState(
+    job.report?.notes ?? ''
+  );
+
+  const [quickNotes, setQuickNotes] = useState<string[]>(
+    job.report?.quickNotes ?? []
+  );
+
+  const [error, setError] = useState('');
+
+  function toggleQuickNote(note: string) {
+    setQuickNotes((previous) =>
+      previous.includes(note)
+        ? previous.filter((item) => item !== note)
+        : [...previous, note]
+    );
+  }
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError('');
-
-    if (!job) return;
 
     if (result !== 'completed' && result !== 'partial') {
       setError('Velg om arbeidet er fullført eller delvis fullført.');
@@ -52,7 +91,7 @@ export default function RegisterWork({
     }
 
     try {
-      onSave(job.id, result, notes.trim());
+      onSave(job.id, result, notes.trim(), quickNotes);
       navigate(`/oppdrag/${job.id}/bekreftelse`);
     } catch {
       setError('Arbeidet kunne ikke lagres. Prøv igjen.');
@@ -69,11 +108,18 @@ export default function RegisterWork({
       </Link>
 
       <header className="detail-header">
-        <h1>Registrer arbeid</h1>
+        <h1>
+          {job.report
+            ? 'Rediger registrert arbeid'
+            : 'Registrer arbeid'}
+        </h1>
         <p>{job.customer} · {job.title}</p>
       </header>
 
-      <form className="registration-form" onSubmit={handleSubmit}>
+      <form
+        className="registration-form"
+        onSubmit={handleSubmit}
+      >
         <fieldset className="form-group">
           <legend>Arbeidsstatus</legend>
 
@@ -98,24 +144,69 @@ export default function RegisterWork({
           </label>
         </fieldset>
 
-        <div className="form-group">
-          <label htmlFor="notes">
-            Notater om utført arbeid
-          </label>
+        <section className="documentation-section">
+          <h2>Dokumentasjon</h2>
 
-          <textarea
-            id="notes"
-            value={notes}
-            onChange={(event) => setNotes(event.target.value)}
-            placeholder="Beskriv arbeidet som er utført..."
-            maxLength={500}
-            rows={5}
-          />
+          <fieldset className="form-group">
+            <legend>Hurtignotater</legend>
 
-          <p className="character-count">
-            {notes.length}/500 tegn
-          </p>
-        </div>
+            {QUICK_NOTES.map((note) => (
+              <button
+                key={note}
+                type="button"
+                aria-pressed={quickNotes.includes(note)}
+                className={`quick-note ${quickNotes.includes(note) ? 'selected' : ''}`}
+                onClick={() => toggleQuickNote(note)}
+              >
+                <span aria-hidden="true">
+                  {quickNotes.includes(note) ? '✓' : '+'}
+                </span>
+                {note}
+              </button>
+            ))}
+          </fieldset>
+
+          <div className="form-group">
+            <label htmlFor="notes">
+              Notater om utført arbeid
+            </label>
+
+            <textarea
+              id="notes"
+              value={notes}
+              onChange={(event) =>
+                setNotes(event.target.value)
+              }
+              placeholder="Beskriv arbeidet som er utført..."
+              maxLength={500}
+              rows={5}
+            />
+
+            <p className="character-count">
+              {notes.length}/500 tegn
+            </p>
+          </div>
+
+          <aside className="privacy-notice">
+            <h3>Personvern</h3>
+            <p>
+              Arbeidsstatus, notater, hurtignotater,
+              oppdrags-ID og lagringstidspunkt lagres
+              lokalt i nettleseren på denne enheten.
+            </p>
+            <p>
+              Andre med tilgang til samme nettleserprofil
+              kan få tilgang til informasjonen.
+              Registreringen sendes ikke til kontoret.
+            </p>
+            <p>
+              Prototypen har ingen automatisk slettefrist.
+              Data beholdes normalt til nettstedsdata
+              slettes eller fjernes av nettleseren.
+              Bruk kun fiktive opplysninger.
+            </p>
+          </aside>
+        </section>
 
         {error && (
           <p className="error-message" role="alert">
@@ -124,7 +215,9 @@ export default function RegisterWork({
         )}
 
         <button className="primary-button" type="submit">
-          Lagre arbeid
+          {job.report
+            ? 'Lagre endringer'
+            : 'Lagre arbeid'}
         </button>
       </form>
     </main>

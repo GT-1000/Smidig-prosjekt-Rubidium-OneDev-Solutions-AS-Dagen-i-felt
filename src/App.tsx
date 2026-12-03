@@ -14,11 +14,13 @@ function App() {
   function handleSave(
     jobId: string,
     result: WorkResult,
-    notes: string
+    notes: string,
+    quickNotes: string[]
   ) {
     const report: WorkReport = {
       result,
       notes,
+      quickNotes,
       savedAt: new Date().toISOString(),
     };
 

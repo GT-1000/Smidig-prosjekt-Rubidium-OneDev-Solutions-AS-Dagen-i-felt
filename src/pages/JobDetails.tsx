@@ -5,7 +5,9 @@ interface JobDetailsProps {
   jobs: Job[];
 }
 
-export default function JobDetails({ jobs }: JobDetailsProps) {
+export default function JobDetails({
+  jobs,
+}: JobDetailsProps) {
   const { id } = useParams();
   const job = jobs.find((job) => job.id === id);
 
@@ -40,6 +42,11 @@ export default function JobDetails({ jobs }: JobDetailsProps) {
         </div>
 
         <div className="detail-field">
+          <span>Kontaktperson</span>
+          <p>{job.contactPerson}</p>
+        </div>
+
+        <div className="detail-field">
           <span>Arbeidssted</span>
           <p>{job.address}</p>
         </div>
@@ -64,24 +71,44 @@ export default function JobDetails({ jobs }: JobDetailsProps) {
           </div>
 
           <div className="detail-field">
+            <span>Hurtignotater</span>
+            <p>
+              {job.report.quickNotes.join(' · ') ||
+                'Ingen hurtignotater'}
+            </p>
+          </div>
+
+          <div className="detail-field">
             <span>Notater</span>
             <p>{job.report.notes || 'Ingen notater'}</p>
           </div>
         </section>
       )}
 
-      {job.status !== 'completed' ? (
+      {job.status === 'completed' && (
+        <p className="completed-message">
+          Dette oppdraget er fullført.
+        </p>
+      )}
+
+      {job.report ? (
+        <Link
+          to={`/oppdrag/${job.id}/registrer`}
+          className="primary-button"
+        >
+          {job.status === 'completed'
+            ? 'Rediger registrert arbeid'
+            : 'Rediger eller fullfør arbeid'}
+        </Link>
+      ) : job.status !== 'completed' ? (
         <Link
           to={`/oppdrag/${job.id}/registrer`}
           className="primary-button"
         >
           Registrer arbeid
         </Link>
-      ) : (
-        <p className="completed-message">
-          Dette oppdraget er fullført.
-        </p>
-      )}
+      ) : null}
     </main>
   );
 }
+

@@ -28,9 +28,19 @@ export function loadJobs(): Job[] {
         return job;
       }
 
+      const quickNotes =
+        'quickNotes' in report &&
+        Array.isArray(report.quickNotes)
+          ? report.quickNotes.filter(
+              (note): note is string =>
+                typeof note === 'string'
+            )
+          : [];
+
       const validReport: WorkReport = {
         result: report.result,
         notes: report.notes,
+        quickNotes,
         savedAt: report.savedAt,
       };
 

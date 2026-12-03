@@ -361,3 +361,81 @@
   color: #666666;
   line-height: 1.5;
 }
+
+/* Contact person */
+
+.job-contact {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+/* Documentation */
+
+.documentation-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.documentation-section h2 {
+  font-size: 20px;
+}
+
+/* Quick notes */
+
+.quick-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 14px;
+  border: 1px solid #cccccc;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #374151;
+  text-align: left;
+  cursor: pointer;
+}
+
+.quick-note.selected {
+  border-color: #1d4ed8;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.quick-note span {
+  font-size: 18px;
+}
+
+.quick-note:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 3px;
+}
+
+/* Privacy information */
+
+.privacy-notice {
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f3f4f6;
+}
+
+.privacy-notice h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+.privacy-notice p {
+  color: #4b5563;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.privacy-notice p:last-child {
+  margin-bottom: 0;
+}

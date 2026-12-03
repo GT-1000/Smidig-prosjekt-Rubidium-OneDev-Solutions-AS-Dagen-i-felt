@@ -30,7 +30,6 @@ export default function Confirmation({
         </div>
 
         <h1>Arbeid lagret</h1>
-
         <p>
           Registreringen er lagret på denne enheten.
         </p>
@@ -59,12 +58,20 @@ export default function Confirmation({
         </div>
 
         <div className="detail-field">
+          <span>Hurtignotater</span>
+          <p>
+            {job.report.quickNotes.join(' · ') ||
+              'Ingen hurtignotater'}
+          </p>
+        </div>
+
+        <div className="detail-field">
           <span>Notater</span>
           <p>{job.report.notes || 'Ingen notater'}</p>
         </div>
 
         <div className="detail-field">
-          <span>Registrert</span>
+          <span>Sist lagret</span>
           <p>
             {new Date(job.report.savedAt).toLocaleString('nb-NO')}
           </p>
