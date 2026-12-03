@@ -121,3 +121,321 @@
   color: #666666;
   font-size: 13px;
 }
+/* Clickable job cards */
+
+.job-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+}
+
+.job-card:hover {
+  box-shadow: 0 3px 12px #00000012;
+}
+
+.job-card:focus-visible,
+.back-link:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 3px;
+}
+
+/* Job details */
+
+.detail-page {
+  min-height: 100dvh;
+  padding: 24px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: #1d4ed8;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.detail-header {
+  margin-bottom: 28px;
+}
+
+.detail-header h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.detail-header p {
+  color: #666666;
+}
+
+.detail-section {
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.detail-section h2 {
+  font-size: 18px;
+  margin-bottom: 24px;
+}
+
+.detail-field {
+  margin-bottom: 20px;
+}
+
+.detail-field:last-child {
+  margin-bottom: 0;
+}
+
+.detail-field span {
+  display: block;
+  font-size: 13px;
+  color: #666666;
+  margin-bottom: 5px;
+}
+
+.detail-field p {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Primary buttons */
+
+.primary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 20px;
+  margin-top: 24px;
+  border: none;
+  border-radius: 10px;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+
+.primary-button:hover {
+  background: #1e40af;
+}
+
+.primary-button:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 4px;
+}
+
+/* Registration form */
+
+.registration-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.form-group legend,
+.form-group > label {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.form-group legend {
+  margin-bottom: 12px;
+}
+
+.status-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 16px;
+  border: 1px solid #cccccc;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.status-option.selected {
+  border-color: #1d4ed8;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.status-option input {
+  width: 20px;
+  height: 20px;
+  accent-color: #1d4ed8;
+}
+
+.form-group textarea {
+  width: 100%;
+  min-height: 130px;
+  padding: 14px;
+  border: 1px solid #cccccc;
+  border-radius: 10px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.form-group textarea:focus {
+  outline: 2px solid #1d4ed8;
+}
+
+.character-count {
+  color: #666666;
+  font-size: 12px;
+  text-align: right;
+}
+
+.error-message {
+  padding: 14px;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #991b1b;
+  font-size: 14px;
+}
+
+/* Saved reports */
+
+.report-section {
+  margin-top: 20px;
+}
+
+.detail-field p {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.completed-message {
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #dcfce7;
+  color: #166534;
+  text-align: center;
+}
+
+/* Confirmation page */
+
+.confirmation-header {
+  text-align: center;
+  padding: 28px 0;
+}
+
+.success-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 40px;
+}
+
+.confirmation-header h1 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.confirmation-header p {
+  color: #666666;
+  line-height: 1.5;
+}
+
+/* Contact person */
+
+.job-contact {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+/* Documentation */
+
+.documentation-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.documentation-section h2 {
+  font-size: 20px;
+}
+
+/* Quick notes */
+
+.quick-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 14px;
+  border: 1px solid #cccccc;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #374151;
+  text-align: left;
+  cursor: pointer;
+}
+
+.quick-note.selected {
+  border-color: #1d4ed8;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.quick-note span {
+  font-size: 18px;
+}
+
+.quick-note:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 3px;
+}
+
+/* Privacy information */
+
+.privacy-notice {
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f3f4f6;
+}
+
+.privacy-notice h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+.privacy-notice p {
+  color: #4b5563;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.privacy-notice p:last-child {
+  margin-bottom: 0;
+}
