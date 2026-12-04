@@ -439,3 +439,80 @@
 .privacy-notice p:last-child {
   margin-bottom: 0;
 }
+
+/* Archive */
+
+.archive-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.archive-count {
+  color: #666666;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.empty-state {
+  padding: 24px;
+  background: #f4f4f4;
+  border-radius: 12px;
+  text-align: center;
+  color: #666666;
+}
+
+/* Secondary navigation */
+
+.secondary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 14px 16px;
+  border: 1px solid #1d4ed8;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #1d4ed8;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+}
+
+.secondary-button:hover {
+  background: #eff6ff;
+}
+
+/* Prototype controls */
+
+.demo-controls {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.demo-controls p {
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.reset-button {
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #4b5563;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.reset-button:hover {
+  background: #f3f4f6;
+}
+
+.reset-button:focus-visible,
+.secondary-button:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 3px;
+}
