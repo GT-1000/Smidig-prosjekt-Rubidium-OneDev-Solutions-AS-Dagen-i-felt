@@ -67,3 +67,9 @@ export function saveReport(
     JSON.stringify(report)
   );
 }
+
+export function resetTestData(): void {
+  Object.keys(localStorage)
+    .filter((key) => key.startsWith(STORAGE_PREFIX))
+    .forEach((key) => localStorage.removeItem(key));
+}

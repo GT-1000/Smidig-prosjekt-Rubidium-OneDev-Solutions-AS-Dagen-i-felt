@@ -4,6 +4,7 @@ import Workday from './pages/Workday';
 import JobDetails from './pages/JobDetails';
 import RegisterWork from './pages/RegisterWork';
 import Confirmation from './pages/Confirmation';
+import Archive from './pages/Archive';
 import { loadJobs, saveReport } from './utils/storage';
 import type { WorkResult, WorkReport } from './types/Job';
 import './App.css';
@@ -65,6 +66,11 @@ function App() {
         <Route
           path="/oppdrag/:id/bekreftelse"
           element={<Confirmation jobs={jobs} />}
+        />
+
+        <Route
+          path="/arkiv"
+          element={<Archive jobs={jobs} />}
         />
       </Routes>
     </BrowserRouter>
