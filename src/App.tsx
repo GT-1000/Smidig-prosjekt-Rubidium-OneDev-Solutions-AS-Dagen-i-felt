@@ -1,3 +1,4 @@
+import Calendar from "./pages/Calendar";
 import BottomNavigation from "./components/BottomNavigation";
 import { useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
@@ -49,17 +50,7 @@ function App() {
 
           <Route path="/arkiv" element={<Archive jobs={jobs} />} />
 
-          <Route
-            path="/kalender"
-            element={
-              <main className="detail-page">
-                <section className="detail-section">
-                  <h1>Kalender</h1>
-                  <p>Kalenderfunksjonen kommer snart.</p>
-                </section>
-              </main>
-            }
-          />
+          <Route path="/kalender" element={<Calendar jobs={jobs} />} />
 
           <Route
             path="/profil"

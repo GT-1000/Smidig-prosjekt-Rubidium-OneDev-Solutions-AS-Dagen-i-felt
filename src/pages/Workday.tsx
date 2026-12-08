@@ -1,6 +1,6 @@
+import { getLocalDate } from "../utils/date";
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { CalendarDays, Archive, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import Header from "../components/Header";
 import JobCard from "../components/JobCard";
 import { resetTestData } from "../utils/storage";
@@ -12,6 +12,7 @@ interface WorkdayProps {
 
 export default function Workday({ jobs }: WorkdayProps) {
   const [resetError, setResetError] = useState("");
+  const todaysJobs = jobs.filter((job) => job.date === getLocalDate());
 
   function handleReset() {
     const confirmed = window.confirm(
@@ -30,29 +31,22 @@ export default function Workday({ jobs }: WorkdayProps) {
 
   return (
     <main className="workday">
-      <Header jobs={jobs} />
+      <Header jobs={todaysJobs} />
 
       <section className="job-list" aria-labelledby="daily-jobs-heading">
         <div className="section-heading">
           <h2 id="daily-jobs-heading">Dagens oppdrag</h2>
-
-          <CalendarDays size={20} aria-hidden="true" />
         </div>
 
-        {jobs.length === 0 && (
+        {todaysJobs.length === 0 && (
           <div className="empty-state">Du har ingen oppdrag i dag.</div>
         )}
 
-        {jobs.map((job) => (
+        {todaysJobs.map((job) => (
           <JobCard key={job.id} job={job} />
         ))}
 
         <p className="helper-text">Alt du trenger, samlet på ett sted.</p>
-
-        <Link to="/arkiv" className="secondary-button">
-          <Archive size={19} aria-hidden="true" />
-          Se arkiverte oppdrag
-        </Link>
       </section>
 
       <footer className="workday-footer">

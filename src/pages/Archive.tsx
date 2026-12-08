@@ -1,5 +1,4 @@
-import { Archive as ArchiveIcon, ArrowLeft } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Archive as ArchiveIcon } from "lucide-react";
 import JobCard from "../components/JobCard";
 import type { Job } from "../types/Job";
 
@@ -12,11 +11,6 @@ export default function Archive({ jobs }: ArchiveProps) {
 
   return (
     <main className="detail-page">
-      <Link to="/" className="back-link">
-        <ArrowLeft size={18} aria-hidden="true" />
-        Min arbeidsdag
-      </Link>
-
       <header className="detail-header">
         <div className="page-heading-icon">
           <ArchiveIcon size={24} aria-hidden="true" />

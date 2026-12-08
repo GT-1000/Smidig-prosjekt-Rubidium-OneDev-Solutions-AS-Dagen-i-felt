@@ -1223,3 +1223,74 @@
   color: #1d4ed8;
   font-weight: 700;
 }
+
+/* Sprint 2 – Kalender */
+
+.calendar-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.calendar-toolbar h2 {
+  font-size: 15px;
+  text-align: center;
+  margin: 0;
+}
+
+.calendar-toolbar button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: var(--color-brand);
+  cursor: pointer;
+}
+
+.calendar-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.calendar-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 90px;
+  min-width: 0;
+  padding: 8px 2px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.calendar-day strong {
+  font-size: 18px;
+  color: inherit;
+}
+
+.calendar-day small {
+  font-size: 10px;
+}
+
+.calendar-day.selected {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.calendar-today {
+  width: 100%;
+  margin-top: 16px;
+}
