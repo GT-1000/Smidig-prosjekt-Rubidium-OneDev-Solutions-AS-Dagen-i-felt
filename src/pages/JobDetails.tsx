@@ -1,13 +1,12 @@
-import { Link, useParams } from 'react-router-dom';
-import type { Job } from '../types/Job';
+import { ClipboardList, ArrowLeft } from "lucide-react";
+import { Link, useParams } from "react-router-dom";
+import type { Job } from "../types/Job";
 
 interface JobDetailsProps {
   jobs: Job[];
 }
 
-export default function JobDetails({
-  jobs,
-}: JobDetailsProps) {
+export default function JobDetails({ jobs }: JobDetailsProps) {
   const { id } = useParams();
   const job = jobs.find((job) => job.id === id);
 
@@ -25,10 +24,26 @@ export default function JobDetails({
   return (
     <main className="detail-page">
       <Link to="/" className="back-link">
-        ← Min arbeidsdag
+        <ArrowLeft size={18} aria-hidden="true" />
+        Min arbeidsdag
       </Link>
 
       <header className="detail-header">
+        <div className="page-heading-top">
+          <div className="page-heading-icon">
+            <ClipboardList size={24} aria-hidden="true" />
+          </div>
+
+          <span className={`job-status ${job.status}`}>
+            {job.status === "completed"
+              ? "Fullført"
+              : job.status === "in-progress"
+                ? "Pågår nå"
+                : "Kommende"}
+          </span>
+        </div>
+
+        <p className="page-eyebrow">Oppdragsdetaljer</p>
         <h1>{job.title}</h1>
         <p>{job.customer}</p>
       </header>
@@ -53,7 +68,9 @@ export default function JobDetails({
 
         <div className="detail-field">
           <span>Tidspunkt</span>
-          <p>{job.startTime}–{job.endTime}</p>
+          <p>
+            {job.startTime}–{job.endTime}
+          </p>
         </div>
       </section>
 
@@ -64,51 +81,39 @@ export default function JobDetails({
           <div className="detail-field">
             <span>Status</span>
             <p>
-              {job.report.result === 'completed'
-                ? 'Fullført'
-                : 'Delvis fullført'}
+              {job.report.result === "completed"
+                ? "Fullført"
+                : "Delvis fullført"}
             </p>
           </div>
 
           <div className="detail-field">
             <span>Hurtignotater</span>
-            <p>
-              {job.report.quickNotes.join(' · ') ||
-                'Ingen hurtignotater'}
-            </p>
+            <p>{job.report.quickNotes.join(" · ") || "Ingen hurtignotater"}</p>
           </div>
 
           <div className="detail-field">
             <span>Notater</span>
-            <p>{job.report.notes || 'Ingen notater'}</p>
+            <p>{job.report.notes || "Ingen notater"}</p>
           </div>
         </section>
       )}
 
-      {job.status === 'completed' && (
-        <p className="completed-message">
-          Dette oppdraget er fullført.
-        </p>
+      {job.status === "completed" && (
+        <p className="completed-message">Dette oppdraget er fullført.</p>
       )}
 
       {job.report ? (
-        <Link
-          to={`/oppdrag/${job.id}/registrer`}
-          className="primary-button"
-        >
-          {job.status === 'completed'
-            ? 'Rediger registrert arbeid'
-            : 'Rediger eller fullfør arbeid'}
+        <Link to={`/oppdrag/${job.id}/registrer`} className="primary-button">
+          {job.status === "completed"
+            ? "Rediger registrert arbeid"
+            : "Rediger eller fullfør arbeid"}
         </Link>
-      ) : job.status !== 'completed' ? (
-        <Link
-          to={`/oppdrag/${job.id}/registrer`}
-          className="primary-button"
-        >
+      ) : job.status !== "completed" ? (
+        <Link to={`/oppdrag/${job.id}/registrer`} className="primary-button">
           Registrer arbeid
         </Link>
       ) : null}
     </main>
   );
 }
-
