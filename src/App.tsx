@@ -1,13 +1,15 @@
-import { useState } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Workday from './pages/Workday';
-import JobDetails from './pages/JobDetails';
-import RegisterWork from './pages/RegisterWork';
-import Confirmation from './pages/Confirmation';
-import Archive from './pages/Archive';
-import { loadJobs, saveReport } from './utils/storage';
-import type { WorkResult, WorkReport } from './types/Job';
-import './App.css';
+import Calendar from "./pages/Calendar";
+import BottomNavigation from "./components/BottomNavigation";
+import { useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Workday from "./pages/Workday";
+import JobDetails from "./pages/JobDetails";
+import RegisterWork from "./pages/RegisterWork";
+import Confirmation from "./pages/Confirmation";
+import Archive from "./pages/Archive";
+import { loadJobs, saveReport } from "./utils/storage";
+import type { WorkResult, WorkReport } from "./types/Job";
+import "./App.css";
 
 function App() {
   const [jobs, setJobs] = useState(loadJobs);
@@ -16,7 +18,7 @@ function App() {
     jobId: string,
     result: WorkResult,
     notes: string,
-    quickNotes: string[]
+    quickNotes: string[],
   ) {
     const report: WorkReport = {
       result,
@@ -32,45 +34,47 @@ function App() {
         job.id === jobId
           ? {
               ...job,
-              status:
-                result === 'completed'
-                  ? 'completed'
-                  : 'in-progress',
+              status: result === "completed" ? "completed" : "in-progress",
               report,
             }
-          : job
-      )
+          : job,
+      ),
     );
   }
 
   return (
     <BrowserRouter>
       <Routes>
-        <Route
-          path="/"
-          element={<Workday jobs={jobs} />}
-        />
+        <Route element={<BottomNavigation />}>
+          <Route path="/" element={<Workday jobs={jobs} />} />
 
-        <Route
-          path="/oppdrag/:id"
-          element={<JobDetails jobs={jobs} />}
-        />
+          <Route path="/arkiv" element={<Archive jobs={jobs} />} />
+
+          <Route path="/kalender" element={<Calendar jobs={jobs} />} />
+
+          <Route
+            path="/profil"
+            element={
+              <main className="detail-page">
+                <section className="detail-section">
+                  <h1>Min profil</h1>
+                  <p>Profilinnstillinger kommer snart.</p>
+                </section>
+              </main>
+            }
+          />
+        </Route>
+
+        <Route path="/oppdrag/:id" element={<JobDetails jobs={jobs} />} />
 
         <Route
           path="/oppdrag/:id/registrer"
-          element={
-            <RegisterWork jobs={jobs} onSave={handleSave} />
-          }
+          element={<RegisterWork jobs={jobs} onSave={handleSave} />}
         />
 
         <Route
           path="/oppdrag/:id/bekreftelse"
           element={<Confirmation jobs={jobs} />}
-        />
-
-        <Route
-          path="/arkiv"
-          element={<Archive jobs={jobs} />}
         />
       </Routes>
     </BrowserRouter>

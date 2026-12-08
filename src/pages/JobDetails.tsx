@@ -1,4 +1,4 @@
-import { ClipboardList, ArrowLeft } from "lucide-react";
+import { ClipboardList, ArrowLeft, MapPin, Navigation } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import type { Job } from "../types/Job";
 
@@ -63,7 +63,28 @@ export default function JobDetails({ jobs }: JobDetailsProps) {
 
         <div className="detail-field">
           <span>Arbeidssted</span>
-          <p>{job.address}</p>
+
+          <a
+            className="address-link"
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(job.address)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <MapPin size={20} aria-hidden="true" />
+            {job.address}
+          </a>
+
+          <a
+            className="navigation-button"
+            href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(job.address)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Navigation size={18} aria-hidden="true" />
+            Veibeskrivelse
+          </a>
+
+          <p className="map-helper">Åpnes i Google Maps.</p>
         </div>
 
         <div className="detail-field">

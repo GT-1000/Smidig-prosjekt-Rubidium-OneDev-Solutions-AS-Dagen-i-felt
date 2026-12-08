@@ -1,6 +1,6 @@
-export type JobStatus = 'upcoming' | 'in-progress' | 'completed';
+export type JobStatus = "upcoming" | "in-progress" | "completed";
 
-export type WorkResult = 'completed' | 'partial';
+export type WorkResult = "completed" | "partial";
 
 export interface WorkReport {
   result: WorkResult;
@@ -15,6 +15,7 @@ export interface Job {
   customer: string;
   contactPerson: string;
   address: string;
+  date: string;
   startTime: string;
   endTime: string;
   status: JobStatus;
