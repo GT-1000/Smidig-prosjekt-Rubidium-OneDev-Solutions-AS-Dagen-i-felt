@@ -1,12 +1,13 @@
-import { useState } from 'react';
-import { Link, useParams, useNavigate } from 'react-router-dom';
-import type { FormEvent } from 'react';
-import type { Job, WorkResult } from '../types/Job';
+import { ClipboardPen, ArrowLeft, ShieldCheck, Save } from "lucide-react";
+import { useState } from "react";
+import { Link, useParams, useNavigate } from "react-router-dom";
+import type { FormEvent } from "react";
+import type { Job, WorkResult } from "../types/Job";
 
 const QUICK_NOTES = [
-  'Kunde informert',
-  'Utstyr kontrollert',
-  'Videre oppfølging nødvendig',
+  "Kunde informert",
+  "Utstyr kontrollert",
+  "Videre oppfølging nødvendig",
 ];
 
 interface RegisterWorkProps {
@@ -15,19 +16,16 @@ interface RegisterWorkProps {
     jobId: string,
     result: WorkResult,
     notes: string,
-    quickNotes: string[]
+    quickNotes: string[],
   ) => void;
 }
 
 interface WorkFormProps {
   job: Job;
-  onSave: RegisterWorkProps['onSave'];
+  onSave: RegisterWorkProps["onSave"];
 }
 
-export default function RegisterWork({
-  jobs,
-  onSave,
-}: RegisterWorkProps) {
+export default function RegisterWork({ jobs, onSave }: RegisterWorkProps) {
   const { id } = useParams();
   const job = jobs.find((job) => job.id === id);
 
@@ -42,51 +40,43 @@ export default function RegisterWork({
     );
   }
 
-  return (
-    <WorkForm
-      key={job.id}
-      job={job}
-      onSave={onSave}
-    />
-  );
+  return <WorkForm key={job.id} job={job} onSave={onSave} />;
 }
 
 function WorkForm({ job, onSave }: WorkFormProps) {
   const navigate = useNavigate();
 
-  const [result, setResult] = useState<WorkResult | ''>(
-    job.report?.result ?? ''
+  const [result, setResult] = useState<WorkResult | "">(
+    job.report?.result ?? "",
   );
 
-  const [notes, setNotes] = useState(
-    job.report?.notes ?? ''
-  );
+  const [notes, setNotes] = useState(job.report?.notes ?? "");
 
   const [quickNotes, setQuickNotes] = useState<string[]>(
-    job.report?.quickNotes ?? []
+    job.report?.quickNotes ?? [],
   );
 
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   function toggleQuickNote(note: string) {
     setQuickNotes((previous) =>
       previous.includes(note)
         ? previous.filter((item) => item !== note)
-        : [...previous, note]
+        : [...previous, note],
     );
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setError('');
+    setError("");
 
-    if (result !== 'completed' && result !== 'partial') {
-      setError('Velg om arbeidet er fullført eller delvis fullført.');
+    if (result !== "completed" && result !== "partial") {
+      setError("Velg om arbeidet er fullført eller delvis fullført.");
       return;
     }
 
     if (notes.length > 500) {
-      setError('Notatet kan ikke inneholde mer enn 500 tegn.');
+      setError("Notatet kan ikke inneholde mer enn 500 tegn.");
       return;
     }
 
@@ -94,51 +84,55 @@ function WorkForm({ job, onSave }: WorkFormProps) {
       onSave(job.id, result, notes.trim(), quickNotes);
       navigate(`/oppdrag/${job.id}/bekreftelse`);
     } catch {
-      setError('Arbeidet kunne ikke lagres. Prøv igjen.');
+      setError("Arbeidet kunne ikke lagres. Prøv igjen.");
     }
   }
 
   return (
     <main className="detail-page">
-      <Link
-        to={`/oppdrag/${job.id}`}
-        className="back-link"
-      >
-        ← Tilbake til oppdrag
+      <Link to={`/oppdrag/${job.id}`} className="back-link">
+        <ArrowLeft size={18} aria-hidden="true" />
+        Tilbake til oppdrag
       </Link>
 
       <header className="detail-header">
-        <h1>
-          {job.report
-            ? 'Rediger registrert arbeid'
-            : 'Registrer arbeid'}
-        </h1>
-        <p>{job.customer} · {job.title}</p>
+        <div className="page-heading-icon">
+          <ClipboardPen size={24} aria-hidden="true" />
+        </div>
+
+        <p className="page-eyebrow">Arbeidsregistrering</p>
+
+        <h1>{job.report ? "Rediger registrert arbeid" : "Registrer arbeid"}</h1>
+
+        <p>
+          {job.customer} · {job.title}
+        </p>
       </header>
 
-      <form
-        className="registration-form"
-        onSubmit={handleSubmit}
-      >
+      <form className="registration-form" onSubmit={handleSubmit}>
         <fieldset className="form-group">
           <legend>Arbeidsstatus</legend>
 
-          <label className={`status-option ${result === 'completed' ? 'selected' : ''}`}>
+          <label
+            className={`status-option ${result === "completed" ? "selected" : ""}`}
+          >
             <input
               type="radio"
               name="result"
-              checked={result === 'completed'}
-              onChange={() => setResult('completed')}
+              checked={result === "completed"}
+              onChange={() => setResult("completed")}
             />
             Fullført
           </label>
 
-          <label className={`status-option ${result === 'partial' ? 'selected' : ''}`}>
+          <label
+            className={`status-option ${result === "partial" ? "selected" : ""}`}
+          >
             <input
               type="radio"
               name="result"
-              checked={result === 'partial'}
-              onChange={() => setResult('partial')}
+              checked={result === "partial"}
+              onChange={() => setResult("partial")}
             />
             Delvis fullført
           </label>
@@ -155,11 +149,11 @@ function WorkForm({ job, onSave }: WorkFormProps) {
                 key={note}
                 type="button"
                 aria-pressed={quickNotes.includes(note)}
-                className={`quick-note ${quickNotes.includes(note) ? 'selected' : ''}`}
+                className={`quick-note ${quickNotes.includes(note) ? "selected" : ""}`}
                 onClick={() => toggleQuickNote(note)}
               >
                 <span aria-hidden="true">
-                  {quickNotes.includes(note) ? '✓' : '+'}
+                  {quickNotes.includes(note) ? "✓" : "+"}
                 </span>
                 {note}
               </button>
@@ -167,43 +161,37 @@ function WorkForm({ job, onSave }: WorkFormProps) {
           </fieldset>
 
           <div className="form-group">
-            <label htmlFor="notes">
-              Notater om utført arbeid
-            </label>
+            <label htmlFor="notes">Notater om utført arbeid</label>
 
             <textarea
               id="notes"
               value={notes}
-              onChange={(event) =>
-                setNotes(event.target.value)
-              }
+              onChange={(event) => setNotes(event.target.value)}
               placeholder="Beskriv arbeidet som er utført..."
               maxLength={500}
               rows={5}
             />
 
-            <p className="character-count">
-              {notes.length}/500 tegn
-            </p>
+            <p className="character-count">{notes.length}/500 tegn</p>
           </div>
 
           <aside className="privacy-notice">
-            <h3>Personvern</h3>
+            <h3>
+              <ShieldCheck size={18} aria-hidden="true" />
+              Personvern
+            </h3>
             <p>
-              Arbeidsstatus, notater, hurtignotater,
-              oppdrags-ID og lagringstidspunkt lagres
-              lokalt i nettleseren på denne enheten.
+              Arbeidsstatus, notater, hurtignotater, oppdrags-ID og
+              lagringstidspunkt lagres lokalt i nettleseren på denne enheten.
             </p>
             <p>
-              Andre med tilgang til samme nettleserprofil
-              kan få tilgang til informasjonen.
-              Registreringen sendes ikke til kontoret.
+              Andre med tilgang til samme nettleserprofil kan få tilgang til
+              informasjonen. Registreringen sendes ikke til kontoret.
             </p>
             <p>
-              Prototypen har ingen automatisk slettefrist.
-              Data beholdes normalt til nettstedsdata
-              slettes eller fjernes av nettleseren.
-              Bruk kun fiktive opplysninger.
+              Prototypen har ingen automatisk slettefrist. Data beholdes normalt
+              til nettstedsdata slettes eller fjernes av nettleseren. Bruk kun
+              fiktive opplysninger.
             </p>
           </aside>
         </section>
@@ -215,9 +203,9 @@ function WorkForm({ job, onSave }: WorkFormProps) {
         )}
 
         <button className="primary-button" type="submit">
-          {job.report
-            ? 'Lagre endringer'
-            : 'Lagre arbeid'}
+          <Save size={20} aria-hidden="true" />
+
+          {job.report ? "Lagre endringer" : "Lagre arbeid"}
         </button>
       </form>
     </main>

@@ -1,3 +1,4 @@
+import { Check, House } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import type { Job } from '../types/Job';
 
@@ -26,8 +27,8 @@ export default function Confirmation({
     <main className="detail-page">
       <header className="confirmation-header">
         <div className="success-icon" aria-hidden="true">
-          ✓
-        </div>
+  <Check size={42} strokeWidth={2.5} />
+</div>
 
         <h1>Arbeid lagret</h1>
         <p>
@@ -79,8 +80,9 @@ export default function Confirmation({
       </section>
 
       <Link to="/" className="primary-button">
-        Tilbake til Min arbeidsdag
-      </Link>
+  <House size={20} aria-hidden="true" />
+  Tilbake til Min arbeidsdag
+</Link>
     </main>
   );
 }
