@@ -1,3 +1,6 @@
+import Profile from "./pages/Profile";
+import { loadProfile, saveProfile, resetProfile } from "./utils/profile";
+import type { ProfileSettings } from "./utils/profile";
 import Calendar from "./pages/Calendar";
 import BottomNavigation from "./components/BottomNavigation";
 import { useState } from "react";
@@ -7,23 +10,41 @@ import JobDetails from "./pages/JobDetails";
 import RegisterWork from "./pages/RegisterWork";
 import Confirmation from "./pages/Confirmation";
 import Archive from "./pages/Archive";
-import { loadJobs, saveReport } from "./utils/storage";
+import { loadJobs, saveReport, resetTestData } from "./utils/storage";
 import type { WorkResult, WorkReport } from "./types/Job";
 import "./App.css";
 
 function App() {
   const [jobs, setJobs] = useState(loadJobs);
+  const [profile, setProfile] = useState(loadProfile);
+
+  function handleProfileSave(settings: ProfileSettings) {
+    saveProfile(settings);
+    setProfile(settings);
+  }
+
+  function handleDeleteLocalData() {
+    try {
+      resetTestData();
+      resetProfile();
+    } finally {
+      setJobs(loadJobs());
+      setProfile(loadProfile());
+    }
+  }
 
   function handleSave(
     jobId: string,
     result: WorkResult,
     notes: string,
     quickNotes: string[],
+    photos: string[] = [],
   ) {
     const report: WorkReport = {
       result,
       notes,
       quickNotes,
+      photos,
       savedAt: new Date().toISOString(),
     };
 
@@ -46,7 +67,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route element={<BottomNavigation />}>
-          <Route path="/" element={<Workday jobs={jobs} />} />
+          <Route path="/" element={<Workday jobs={jobs} profile={profile} />} />
 
           <Route path="/arkiv" element={<Archive jobs={jobs} />} />
 
@@ -55,12 +76,11 @@ function App() {
           <Route
             path="/profil"
             element={
-              <main className="detail-page">
-                <section className="detail-section">
-                  <h1>Min profil</h1>
-                  <p>Profilinnstillinger kommer snart.</p>
-                </section>
-              </main>
+              <Profile
+                profile={profile}
+                onSave={handleProfileSave}
+                onDeleteLocalData={handleDeleteLocalData}
+              />
             }
           />
         </Route>

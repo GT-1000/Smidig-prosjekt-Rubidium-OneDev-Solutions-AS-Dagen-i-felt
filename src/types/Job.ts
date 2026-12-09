@@ -6,6 +6,7 @@ export interface WorkReport {
   result: WorkResult;
   notes: string;
   quickNotes: string[];
+  photos: string[];
   savedAt: string;
 }
 

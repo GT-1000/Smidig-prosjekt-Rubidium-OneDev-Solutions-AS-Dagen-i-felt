@@ -1,3 +1,4 @@
+import { formatJobDate } from "../utils/date";
 import { ClipboardList, ArrowLeft, MapPin, Navigation } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import type { Job } from "../types/Job";
@@ -88,6 +89,11 @@ export default function JobDetails({ jobs }: JobDetailsProps) {
         </div>
 
         <div className="detail-field">
+          <span>Dato</span>
+          <p>{formatJobDate(job.date)}</p>
+        </div>
+
+        <div className="detail-field">
           <span>Tidspunkt</span>
           <p>
             {job.startTime}–{job.endTime}
@@ -111,6 +117,22 @@ export default function JobDetails({ jobs }: JobDetailsProps) {
           <div className="detail-field">
             <span>Hurtignotater</span>
             <p>{job.report.quickNotes.join(" · ") || "Ingen hurtignotater"}</p>
+          </div>
+
+          <div className="detail-field">
+            <span>Bildedokumentasjon</span>
+
+            {job.report.photos.length === 0 ? (
+              <p>Ingen bilder registrert</p>
+            ) : (
+              <div className="photo-grid">
+                {job.report.photos.map((photo, index) => (
+                  <div className="photo-preview" key={index}>
+                    <img src={photo} alt={`Arbeidsbilde ${index + 1}`} />
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="detail-field">

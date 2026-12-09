@@ -1,5 +1,8 @@
 import { ClipboardPen, ArrowLeft, ShieldCheck, Save } from "lucide-react";
-import { useState } from "react";
+import { useState, useRef } from "react";
+import { compressImage, MAX_PHOTOS } from "../utils/images";
+import type { ChangeEvent } from "react";
+import { Camera, ImagePlus, Trash2 } from "lucide-react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import type { FormEvent } from "react";
 import type { Job, WorkResult } from "../types/Job";
@@ -17,6 +20,7 @@ interface RegisterWorkProps {
     result: WorkResult,
     notes: string,
     quickNotes: string[],
+    photos: string[],
   ) => void;
 }
 
@@ -57,6 +61,52 @@ function WorkForm({ job, onSave }: WorkFormProps) {
   );
 
   const [error, setError] = useState("");
+  const [photos, setPhotos] = useState<string[]>(job.report?.photos ?? []);
+  const [photoError, setPhotoError] = useState("");
+  const [isProcessingPhotos, setIsProcessingPhotos] = useState(false);
+
+  const cameraInput = useRef<HTMLInputElement>(null);
+  const galleryInput = useRef<HTMLInputElement>(null);
+
+  async function handlePhotos(event: ChangeEvent<HTMLInputElement>) {
+    const files = Array.from(event.target.files ?? []);
+    event.target.value = "";
+    setPhotoError("");
+
+    if (files.length === 0 || isProcessingPhotos) return;
+
+    if (photos.length + files.length > MAX_PHOTOS) {
+      setPhotoError(`Du kan legge til maksimalt ${MAX_PHOTOS} bilder.`);
+      return;
+    }
+
+    setIsProcessingPhotos(true);
+
+    try {
+      const compressed: string[] = [];
+
+      for (const file of files) {
+        compressed.push(await compressImage(file));
+      }
+
+      setPhotos((previous) => [...previous, ...compressed]);
+    } catch (error) {
+      setPhotoError(
+        error instanceof Error
+          ? error.message
+          : "Bildet kunne ikke legges til.",
+      );
+    } finally {
+      setIsProcessingPhotos(false);
+    }
+  }
+
+  function removePhoto(index: number) {
+    setPhotos((previous) =>
+      previous.filter((_, photoIndex) => photoIndex !== index),
+    );
+    setPhotoError("");
+  }
 
   function toggleQuickNote(note: string) {
     setQuickNotes((previous) =>
@@ -68,6 +118,7 @@ function WorkForm({ job, onSave }: WorkFormProps) {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isProcessingPhotos) return;
     setError("");
 
     if (result !== "completed" && result !== "partial") {
@@ -81,7 +132,7 @@ function WorkForm({ job, onSave }: WorkFormProps) {
     }
 
     try {
-      onSave(job.id, result, notes.trim(), quickNotes);
+      onSave(job.id, result, notes.trim(), quickNotes, photos);
       navigate(`/oppdrag/${job.id}/bekreftelse`);
     } catch {
       setError("Arbeidet kunne ikke lagres. Prøv igjen.");
@@ -175,13 +226,91 @@ function WorkForm({ job, onSave }: WorkFormProps) {
             <p className="character-count">{notes.length}/500 tegn</p>
           </div>
 
+          <section className="photo-section">
+            <h3>Bildedokumentasjon</h3>
+
+            <p className="photo-helper">
+              Legg til opptil {MAX_PHOTOS} bilder av utført arbeid.
+            </p>
+
+            <input
+              ref={cameraInput}
+              type="file"
+              accept="image/*"
+              capture="environment"
+              onChange={handlePhotos}
+              hidden
+            />
+
+            <input
+              ref={galleryInput}
+              type="file"
+              accept="image/*"
+              multiple
+              onChange={handlePhotos}
+              hidden
+            />
+
+            <div className="photo-actions">
+              <button
+                type="button"
+                className="secondary-button"
+                disabled={isProcessingPhotos || photos.length >= MAX_PHOTOS}
+                onClick={() => cameraInput.current?.click()}
+              >
+                <Camera size={20} aria-hidden="true" />
+                Ta bilde
+              </button>
+
+              <button
+                type="button"
+                className="secondary-button"
+                disabled={isProcessingPhotos || photos.length >= MAX_PHOTOS}
+                onClick={() => galleryInput.current?.click()}
+              >
+                <ImagePlus size={20} aria-hidden="true" />
+                Velg bilder
+              </button>
+            </div>
+
+            {isProcessingPhotos && <p role="status">Behandler bilder...</p>}
+
+            <div className="photo-grid">
+              {photos.map((photo, index) => (
+                <div className="photo-preview" key={index}>
+                  <img src={photo} alt={`Arbeidsbilde ${index + 1}`} />
+
+                  <button
+                    type="button"
+                    className="remove-photo"
+                    disabled={isProcessingPhotos}
+                    aria-label={`Fjern bilde ${index + 1}`}
+                    onClick={() => removePhoto(index)}
+                  >
+                    <Trash2 size={18} aria-hidden="true" />
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            <p className="photo-helper">
+              {photos.length}/{MAX_PHOTOS} bilder
+            </p>
+
+            {photoError && (
+              <p className="error-message" role="alert">
+                {photoError}
+              </p>
+            )}
+          </section>
+
           <aside className="privacy-notice">
             <h3>
               <ShieldCheck size={18} aria-hidden="true" />
               Personvern
             </h3>
             <p>
-              Arbeidsstatus, notater, hurtignotater, oppdrags-ID og
+              Arbeidsstatus, notater, hurtignotater, bilder, oppdrags-ID og
               lagringstidspunkt lagres lokalt i nettleseren på denne enheten.
             </p>
             <p>
@@ -202,7 +331,11 @@ function WorkForm({ job, onSave }: WorkFormProps) {
           </p>
         )}
 
-        <button className="primary-button" type="submit">
+        <button
+          className="primary-button"
+          type="submit"
+          disabled={isProcessingPhotos}
+        >
           <Save size={20} aria-hidden="true" />
 
           {job.report ? "Lagre endringer" : "Lagre arbeid"}
