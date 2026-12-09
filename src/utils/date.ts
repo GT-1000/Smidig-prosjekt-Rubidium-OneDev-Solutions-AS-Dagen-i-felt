@@ -5,3 +5,11 @@ export function getLocalDate(date = new Date()): string {
 
   return `${year}-${month}-${day}`;
 }
+
+export function formatJobDate(date: string): string {
+  return new Date(`${date}T12:00:00`).toLocaleDateString("nb-NO", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}

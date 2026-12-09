@@ -1,4 +1,11 @@
 import type { Job } from "../types/Job";
+import { getLocalDate } from "../utils/date";
+
+function getDemoDate(daysAhead: number): string {
+  const date = new Date();
+  date.setDate(date.getDate() + daysAhead);
+  return getLocalDate(date);
+}
 
 export const jobs: Job[] = [
   {
@@ -7,7 +14,7 @@ export const jobs: Job[] = [
     customer: "Testkunde 1",
     contactPerson: "Ola Eksempel",
     address: "Eksempelveien 10",
-    date: "2026-12-08",
+    date: getDemoDate(0),
     startTime: "08:00",
     endTime: "09:30",
     status: "completed",
@@ -18,7 +25,7 @@ export const jobs: Job[] = [
     customer: "Testkunde 2",
     contactPerson: "Kari Eksempel",
     address: "Eksempelveien 24",
-    date: "2026-12-08",
+    date: getDemoDate(0),
     startTime: "10:00",
     endTime: "11:30",
     status: "in-progress",
@@ -29,7 +36,7 @@ export const jobs: Job[] = [
     customer: "Testkunde 3",
     contactPerson: "Per Eksempel",
     address: "Eksempelveien 32",
-    date: "2026-12-08",
+    date: getDemoDate(0),
     startTime: "13:00",
     endTime: "14:30",
     status: "upcoming",
@@ -40,7 +47,7 @@ export const jobs: Job[] = [
     customer: "Testkunde 4",
     contactPerson: "Anne Eksempel",
     address: "Eksempelveien 45",
-    date: "2026-12-09",
+    date: getDemoDate(1),
     startTime: "09:00",
     endTime: "11:30",
     status: "upcoming",
@@ -51,7 +58,7 @@ export const jobs: Job[] = [
     customer: "Testkunde 5",
     contactPerson: "Erik Eksempel",
     address: "Eksempelveien 52",
-    date: "2026-12-11",
+    date: getDemoDate(3),
     startTime: "10:00",
     endTime: "12:00",
     status: "upcoming",
@@ -62,7 +69,7 @@ export const jobs: Job[] = [
     customer: "Testkunde 6",
     contactPerson: "Maria Eksempel",
     address: "Eksempelveien 68",
-    date: "2026-12-18",
+    date: getDemoDate(10),
     startTime: "08:00",
     endTime: "10:00",
     status: "upcoming",

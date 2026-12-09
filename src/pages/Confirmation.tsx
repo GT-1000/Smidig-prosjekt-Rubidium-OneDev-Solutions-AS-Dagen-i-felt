@@ -1,14 +1,12 @@
-import { Check, House } from 'lucide-react';
-import { Link, useParams } from 'react-router-dom';
-import type { Job } from '../types/Job';
+import { Check, House } from "lucide-react";
+import { Link, useParams } from "react-router-dom";
+import type { Job } from "../types/Job";
 
 interface ConfirmationProps {
   jobs: Job[];
 }
 
-export default function Confirmation({
-  jobs,
-}: ConfirmationProps) {
+export default function Confirmation({ jobs }: ConfirmationProps) {
   const { id } = useParams();
   const job = jobs.find((job) => job.id === id);
 
@@ -27,13 +25,11 @@ export default function Confirmation({
     <main className="detail-page">
       <header className="confirmation-header">
         <div className="success-icon" aria-hidden="true">
-  <Check size={42} strokeWidth={2.5} />
-</div>
+          <Check size={42} strokeWidth={2.5} />
+        </div>
 
         <h1>Arbeid lagret</h1>
-        <p>
-          Registreringen er lagret på denne enheten.
-        </p>
+        <p>Registreringen er lagret på denne enheten.</p>
       </header>
 
       <section className="detail-section">
@@ -52,37 +48,46 @@ export default function Confirmation({
         <div className="detail-field">
           <span>Arbeidsstatus</span>
           <p>
-            {job.report.result === 'completed'
-              ? 'Fullført'
-              : 'Delvis fullført'}
+            {job.report.result === "completed" ? "Fullført" : "Delvis fullført"}
           </p>
         </div>
 
         <div className="detail-field">
           <span>Hurtignotater</span>
-          <p>
-            {job.report.quickNotes.join(' · ') ||
-              'Ingen hurtignotater'}
-          </p>
+          <p>{job.report.quickNotes.join(" · ") || "Ingen hurtignotater"}</p>
         </div>
 
         <div className="detail-field">
           <span>Notater</span>
-          <p>{job.report.notes || 'Ingen notater'}</p>
+          <p>{job.report.notes || "Ingen notater"}</p>
+        </div>
+
+        <div className="detail-field">
+          <span>Bildedokumentasjon</span>
+
+          {job.report.photos.length === 0 ? (
+            <p>Ingen bilder registrert</p>
+          ) : (
+            <div className="photo-grid">
+              {job.report.photos.map((photo, index) => (
+                <div className="photo-preview" key={index}>
+                  <img src={photo} alt={`Arbeidsbilde ${index + 1}`} />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="detail-field">
           <span>Sist lagret</span>
-          <p>
-            {new Date(job.report.savedAt).toLocaleString('nb-NO')}
-          </p>
+          <p>{new Date(job.report.savedAt).toLocaleString("nb-NO")}</p>
         </div>
       </section>
 
       <Link to="/" className="primary-button">
-  <House size={20} aria-hidden="true" />
-  Tilbake til Min arbeidsdag
-</Link>
+        <House size={20} aria-hidden="true" />
+        Tilbake til Min arbeidsdag
+      </Link>
     </main>
   );
 }

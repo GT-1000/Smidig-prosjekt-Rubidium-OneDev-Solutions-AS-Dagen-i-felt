@@ -1294,3 +1294,162 @@
   width: 100%;
   margin-top: 16px;
 }
+
+/* Sprint 2 – Bildedokumentasjon */
+
+.photo-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.photo-helper {
+  font-size: 13px;
+  color: #475569;
+}
+
+.photo-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.photo-actions button {
+  font-size: 14px;
+  min-height: 48px;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.photo-preview {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background: #f1f5f9;
+}
+
+.photo-preview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+.remove-photo {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: #b91c1c;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.photo-actions button:disabled,
+.remove-photo:disabled,
+.registration-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.job-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #475569;
+  font-size: 13px;
+}
+
+/* Sprint 2 – Profilinnstillinger */
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.profile-form input[type="text"] {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  border: 1px solid #64748b;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--color-brand);
+}
+
+.profile-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: #f1f5f9;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.profile-option input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--color-primary);
+}
+
+.profile-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-greeting {
+  padding: 20px 20px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-brand);
+  overflow-wrap: anywhere;
+}
+
+/* Sprint 2 – Sletting av lokale opplysninger */
+
+.local-data-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.delete-data-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 14px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.delete-data-button svg {
+  flex-shrink: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .delete-data-button:hover {
+    background: #fee2e2;
+  }
+}
