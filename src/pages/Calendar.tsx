@@ -1,3 +1,4 @@
+import { useSearchParams } from "react-router-dom";
 import { useState } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import JobCard from "../components/JobCard";
@@ -10,7 +11,24 @@ interface CalendarProps {
 
 export default function Calendar({ jobs }: CalendarProps) {
   const today = getLocalDate();
-  const [selectedDate, setSelectedDate] = useState(today);
+  const [searchParams] = useSearchParams();
+
+  const [selectedDate, setSelectedDate] = useState(() => {
+    const requestedDate = searchParams.get("dato");
+
+    if (requestedDate && /^\d{4}-\d{2}-\d{2}$/.test(requestedDate)) {
+      const parsed = new Date(`${requestedDate}T12:00:00`);
+
+      if (
+        Number.isFinite(parsed.getTime()) &&
+        getLocalDate(parsed) === requestedDate
+      ) {
+        return requestedDate;
+      }
+    }
+
+    return today;
+  });
 
   const selected = new Date(`${selectedDate}T12:00:00`);
   const monday = new Date(selected);

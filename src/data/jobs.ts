@@ -11,6 +11,7 @@ export const jobs: Job[] = [
   {
     id: "1",
     title: "Montering av kjøkken",
+    description: "Montere kjøkkenskap, benkeplate og tilhørende utstyr.",
     customer: "Testkunde 1",
     contactPerson: "Ola Eksempel",
     address: "Eksempelveien 10",
@@ -22,6 +23,8 @@ export const jobs: Job[] = [
   {
     id: "2",
     title: "Reparasjon av vannlekkasje",
+    description:
+      "Lokalisere vannlekkasjen, reparere skaden og kontrollere rørene.",
     customer: "Testkunde 2",
     contactPerson: "Kari Eksempel",
     address: "Eksempelveien 24",
@@ -33,6 +36,8 @@ export const jobs: Job[] = [
   {
     id: "3",
     title: "Befaring av bad",
+    description:
+      "Undersøke badets tilstand og kartlegge behov for utbedringer.",
     customer: "Testkunde 3",
     contactPerson: "Per Eksempel",
     address: "Eksempelveien 32",
@@ -44,6 +49,7 @@ export const jobs: Job[] = [
   {
     id: "4",
     title: "Montering av baderomsinnredning",
+    description: "Montere baderomsskap, servant og tilhørende innredning.",
     customer: "Testkunde 4",
     contactPerson: "Anne Eksempel",
     address: "Eksempelveien 45",
@@ -55,6 +61,7 @@ export const jobs: Job[] = [
   {
     id: "5",
     title: "Kontroll av rørinstallasjon",
+    description: "Kontrollere rørinstallasjoner for lekkasjer og synlige feil.",
     customer: "Testkunde 5",
     contactPerson: "Erik Eksempel",
     address: "Eksempelveien 52",
@@ -66,6 +73,8 @@ export const jobs: Job[] = [
   {
     id: "6",
     title: "Vedlikehold av kjøkken",
+    description:
+      "Kontrollere kjøkkeninnredning og utføre nødvendig vedlikehold.",
     customer: "Testkunde 6",
     contactPerson: "Maria Eksempel",
     address: "Eksempelveien 68",

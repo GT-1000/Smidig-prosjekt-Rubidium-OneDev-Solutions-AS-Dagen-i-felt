@@ -1,10 +1,67 @@
 import { jobs } from "../data/jobs";
-import type { Job, WorkReport } from "../types/Job";
+import type { Job, WorkReport, FollowUpBooking } from "../types/Job";
 
 const STORAGE_PREFIX = "rubidium-report-";
+const BOOKING_PREFIX = "rubidium-booking-";
+
+export function saveBooking(booking: FollowUpBooking): void {
+  localStorage.setItem(BOOKING_PREFIX + booking.id, JSON.stringify(booking));
+}
+
+export function loadBookings(): Job[] {
+  const bookings: Job[] = [];
+
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (!key.startsWith(BOOKING_PREFIX)) continue;
+
+      try {
+        const stored = localStorage.getItem(key);
+
+        if (!stored) continue;
+
+        const booking = JSON.parse(stored);
+
+        if (
+          !booking ||
+          typeof booking.id !== "string" ||
+          typeof booking.parentJobId !== "string" ||
+          typeof booking.title !== "string" ||
+          typeof booking.customer !== "string" ||
+          typeof booking.contactPerson !== "string" ||
+          typeof booking.address !== "string" ||
+          typeof booking.date !== "string" ||
+          typeof booking.startTime !== "string" ||
+          typeof booking.endTime !== "string"
+        ) {
+          continue;
+        }
+
+        bookings.push({
+          id: booking.id,
+          parentJobId: booking.parentJobId,
+          title: booking.title,
+          customer: booking.customer,
+          contactPerson: booking.contactPerson,
+          address: booking.address,
+          date: booking.date,
+          startTime: booking.startTime,
+          endTime: booking.endTime,
+          status: "upcoming",
+        });
+      } catch {
+        continue;
+      }
+    }
+  } catch {
+    return bookings;
+  }
+
+  return bookings;
+}
 
 export function loadJobs(): Job[] {
-  return jobs.map((job) => {
+  return [...jobs, ...loadBookings()].map((job) => {
     try {
       const stored = localStorage.getItem(STORAGE_PREFIX + job.id);
 
@@ -67,6 +124,8 @@ export function saveReport(jobId: string, report: WorkReport): void {
 
 export function resetTestData(): void {
   Object.keys(localStorage)
-    .filter((key) => key.startsWith(STORAGE_PREFIX))
+    .filter(
+      (key) => key.startsWith(STORAGE_PREFIX) || key.startsWith(BOOKING_PREFIX),
+    )
     .forEach((key) => localStorage.removeItem(key));
 }
