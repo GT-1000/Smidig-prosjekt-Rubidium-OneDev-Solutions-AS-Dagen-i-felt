@@ -27,7 +27,7 @@ export default function Profile({
 
   function handleDelete() {
     const confirmed = window.confirm(
-      "Vil du slette alle lokale arbeidsregistreringer, notater, bilder og profilinnstillinger? Handlingen kan ikke angres.",
+      "Vil du slette alle lokale arbeidsregistreringer, notater, bilder, oppfølgingsavtaler og profilinnstillinger? Handlingen kan ikke angres.",
     );
 
     if (!confirmed) return;
@@ -133,29 +133,35 @@ export default function Profile({
         )}
       </form>
 
-      <section className="detail-section">
-        <h2 className="profile-section-heading">
-          <ShieldCheck size={22} aria-hidden="true" />
+      <section className="privacy-notice">
+        <h3>
+          <ShieldCheck size={18} aria-hidden="true" />
           Personvern
-        </h2>
+        </h3>
 
         <p>
-          Profilinnstillinger, arbeidsregistreringer og bilder lagres lokalt i
-          nettleseren på denne enheten.
+          Profilinnstillinger, arbeidsregistreringer, bilder og
+          oppfølgingsavtaler lagres lokalt i nettleseren på denne enheten.
         </p>
 
         <p>
-          Prototypen har ingen brukerkonto eller ekstern database. Bruk kun
-          fiktive opplysninger.
+          Andre med tilgang til samme nettleserprofil kan få tilgang til
+          informasjonen. Prototypen har ingen brukerkonto eller ekstern
+          database.
+        </p>
+
+        <p>
+          Prototypen har ingen automatisk slettefrist. Du kan slette
+          opplysningene nedenfor. Bruk kun fiktive opplysninger.
         </p>
       </section>
       <section className="detail-section local-data-section">
         <h2>Lokalt lagrede opplysninger</h2>
 
         <p>
-          Du kan slette arbeidsregistreringer, notater, bilder og
-          profilinnstillinger på denne enheten. Opprinnelige testoppdrag
-          beholdes.
+          Du kan slette arbeidsregistreringer, notater, bilder,
+          oppfølgingsavtaler og profilinnstillinger på denne enheten.
+          Opprinnelige testoppdrag beholdes.
         </p>
 
         <button

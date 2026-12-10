@@ -1,3 +1,4 @@
+import Booking from "./pages/Booking";
 import Profile from "./pages/Profile";
 import { loadProfile, saveProfile, resetProfile } from "./utils/profile";
 import type { ProfileSettings } from "./utils/profile";
@@ -10,8 +11,13 @@ import JobDetails from "./pages/JobDetails";
 import RegisterWork from "./pages/RegisterWork";
 import Confirmation from "./pages/Confirmation";
 import Archive from "./pages/Archive";
-import { loadJobs, saveReport, resetTestData } from "./utils/storage";
-import type { WorkResult, WorkReport } from "./types/Job";
+import {
+  loadJobs,
+  saveReport,
+  resetTestData,
+  saveBooking,
+} from "./utils/storage";
+import type { WorkResult, WorkReport, FollowUpBooking } from "./types/Job";
 import "./App.css";
 
 function App() {
@@ -31,6 +37,15 @@ function App() {
       setJobs(loadJobs());
       setProfile(loadProfile());
     }
+  }
+
+  function handleBooking(booking: FollowUpBooking) {
+    saveBooking(booking);
+
+    setJobs((previousJobs) => [
+      ...previousJobs,
+      { ...booking, status: "upcoming" },
+    ]);
   }
 
   function handleSave(
@@ -86,6 +101,10 @@ function App() {
         </Route>
 
         <Route path="/oppdrag/:id" element={<JobDetails jobs={jobs} />} />
+        <Route
+          path="/oppdrag/:id/booking"
+          element={<Booking jobs={jobs} onBook={handleBooking} />}
+        />
 
         <Route
           path="/oppdrag/:id/registrer"

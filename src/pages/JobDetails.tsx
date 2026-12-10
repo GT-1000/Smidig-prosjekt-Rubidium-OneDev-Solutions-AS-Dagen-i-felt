@@ -1,5 +1,11 @@
 import { formatJobDate } from "../utils/date";
-import { ClipboardList, ArrowLeft, MapPin, Navigation } from "lucide-react";
+import {
+  ClipboardList,
+  ArrowLeft,
+  MapPin,
+  Navigation,
+  CalendarPlus,
+} from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import type { Job } from "../types/Job";
 
@@ -51,6 +57,16 @@ export default function JobDetails({ jobs }: JobDetailsProps) {
 
       <section className="detail-section">
         <h2>Oppdragsinformasjon</h2>
+
+        <div className="detail-field">
+          <span>Arbeidsbeskrivelse</span>
+          <p>
+            {job.description ||
+              (job.parentJobId
+                ? "Oppfølging av tidligere oppdrag."
+                : "Ingen arbeidsbeskrivelse tilgjengelig.")}
+          </p>
+        </div>
 
         <div className="detail-field">
           <span>Kunde</span>
@@ -157,6 +173,14 @@ export default function JobDetails({ jobs }: JobDetailsProps) {
           Registrer arbeid
         </Link>
       ) : null}
+
+      <Link
+        to={`/oppdrag/${job.id}/booking`}
+        className="secondary-button booking-button"
+      >
+        <CalendarPlus size={20} aria-hidden="true" />
+        Book oppfølgingsavtale
+      </Link>
     </main>
   );
 }

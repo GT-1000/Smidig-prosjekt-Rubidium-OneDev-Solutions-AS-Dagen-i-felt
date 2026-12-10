@@ -13,6 +13,7 @@ export interface WorkReport {
 export interface Job {
   id: string;
   title: string;
+  description?: string;
   customer: string;
   contactPerson: string;
   address: string;
@@ -20,6 +21,11 @@ export interface Job {
   startTime: string;
   endTime: string;
   status: JobStatus;
+  parentJobId?: string;
   notes?: string;
   report?: WorkReport;
 }
+
+export type FollowUpBooking = Omit<Job, "status" | "notes" | "report"> & {
+  parentJobId: string;
+};

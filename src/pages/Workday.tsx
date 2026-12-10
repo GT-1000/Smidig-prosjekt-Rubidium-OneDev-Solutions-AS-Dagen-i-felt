@@ -36,7 +36,7 @@ export default function Workday({ jobs, profile }: WorkdayProps) {
         )}
 
         {visibleJobs.map((job) => (
-          <JobCard key={job.id} job={job} />
+          <JobCard key={job.id} job={job} expandable />
         ))}
 
         <p className="helper-text">Alt du trenger, samlet på ett sted.</p>
